@@ -4,7 +4,7 @@ Go to `https://pypad.dev/v0.4.1-rc.21/?features=view-as-app`
 
 Click to add a cell then paste the code below into it: 
 
-```
+```python
 import curses
 import numpy as np
 
