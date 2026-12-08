@@ -148,3 +148,54 @@ Look though the code.
 **Can you change the "maze" drawn for the snake to go round (so it is a vertical instead of horizontal barrier)?**
 
 **Can you move the starting position of the snake head?**
+
+
+Copy this code and paste it to replace the last three lines, then run to see the game loop:
+
+```
+def step(game_dict, keys):
+    board = game_dict['board']
+    h = game_dict['h']
+    w = game_dict['w']
+    snake = game_dict['snake']
+    head = snake['head']
+    
+    for key in keys:
+        if key in [ "UP", "DOWN", "LEFT", "RIGHT" ]:
+            snake['dir'] = key
+
+    snake_x = head[0]
+    snake_y = head[1]
+    
+    # START OF GAME UPDATES
+    
+    
+
+    # END OF GAME UPDATES
+    
+    # draw board
+    build_board(game_dict)
+    
+    # draw on info
+    draw(game_dict, 0, 0, sprite)   
+    draw(game_dict, 7, 0, keys)   
+
+    return 
+
+
+game_dict = init_game()
+
+def run(scr):
+    game_dict['scr'] = scr
+    
+    while True:
+        keys = wait_and_collect_keys(game_dict) # wait 150ms for key presses
+        if 'q' in keys:
+            return
+            
+        step(game_dict, keys)
+            
+        render_game(game_dict)
+
+curses.wrapper(run)
+```
