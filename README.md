@@ -177,7 +177,7 @@ def step(game_dict, keys):
     build_board(game_dict)
     
     # draw on info
-    draw(game_dict, 0, 0, sprite)   
+    draw(game_dict, 0, 0, head)   
     draw(game_dict, 7, 0, keys)   
 
     return 
